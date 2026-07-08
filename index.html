@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bombo Perla — Restaurante Familiar de Superhéroes en Distrito La Perla, Zapopan</title>
+<meta name="description" content="Bombo Perla en Distrito La Perla: el restaurante familiar donde comer es una aventura. Hamburguesas, costillas y pizzas, con figuras de superhéroes, consolas de videojuegos y brincolines para los niños.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        noche:'#15162f', carbon:'#1e2045', carbon2:'#282a55',
+        amarillo:'#ffd21e', amarillocl:'#ffe066',
+        rojo:'#e63329', rojocl:'#ff5548',
+        azul:'#2f7be0', azulcl:'#5a9bf5',
+        crema:'#faf7ec', cremadim:'#b6b4cc'
+      },
+      fontFamily: { display:['Bangers','cursive'], sans:['Nunito','sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{background:#15162f;overflow-x:hidden}
+  .halftone{background-image:radial-gradient(rgba(255,210,30,.14) 1.4px,transparent 1.6px);background-size:14px 14px}
+  .comic-title{letter-spacing:.02em;text-shadow:3px 3px 0 #e63329,-1px -1px 0 rgba(0,0,0,.3)}
+  .comic-title-y{letter-spacing:.02em;text-shadow:3px 3px 0 #15162f}
+  .comic-shadow{box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+  .comic-border{border:3px solid #15162f}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.on{opacity:1;transform:none}
+  .lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+  .lift:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 10px 0 rgba(0,0,0,.4)}
+  .ken{transition:transform 8s ease-out}
+  .ken:hover{transform:scale(1.07)}
+  .nav-lnk{position:relative}
+  .nav-lnk::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:3px;background:#ffd21e;transition:width .3s}
+  .nav-lnk:hover::after{width:100%}
+</style>
+</head>
+<body class="bg-noche text-crema font-sans antialiased overflow-x-hidden">
+
+<!-- NAV -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-[70px]">
+    <a href="#inicio" class="font-display text-3xl sm:text-4xl text-amarillo comic-title-y leading-none">BOMBO<span class="text-rojo"> PERLA</span></a>
+    <div class="hidden md:flex items-center gap-8 text-[13px] font-800 tracking-wide uppercase text-cremadim">
+      <a href="#carta" class="nav-lnk hover:text-crema transition">Carta</a>
+      <a href="#heroes" class="nav-lnk hover:text-crema transition">Para Niños</a>
+      <a href="#galeria" class="nav-lnk hover:text-crema transition">Galería</a>
+      <a href="#ubicacion" class="nav-lnk hover:text-crema transition">Ubicación</a>
+      <a href="#reserva" class="ml-1 px-5 py-2.5 rounded-lg bg-amarillo text-noche font-800 comic-border comic-shadow hover:bg-amarillocl transition">RESERVAR</a>
+    </div>
+    <button id="hbtn" class="md:hidden w-11 h-11 flex flex-col items-center justify-center gap-[5px]" aria-label="Menú">
+      <span class="block w-6 h-[3px] bg-crema rounded"></span>
+      <span class="block w-6 h-[3px] bg-crema rounded"></span>
+      <span class="block w-6 h-[3px] bg-crema rounded"></span>
+    </button>
+  </nav>
+  <div id="mmenu" class="md:hidden hidden bg-carbon/98 backdrop-blur border-t-2 border-amarillo/30">
+    <div class="px-6 py-5 flex flex-col gap-4 text-[15px] font-800 tracking-wide uppercase text-cremadim">
+      <a href="#carta" class="mm hover:text-crema">Carta</a>
+      <a href="#heroes" class="mm hover:text-crema">Para Niños</a>
+      <a href="#galeria" class="mm hover:text-crema">Galería</a>
+      <a href="#ubicacion" class="mm hover:text-crema">Ubicación</a>
+      <a href="#reserva" class="mm mt-1 px-5 py-3 rounded-lg bg-amarillo text-noche font-800 text-center comic-border">RESERVAR MESA</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="relative min-h-[100svh] flex items-center overflow-hidden halftone">
+  <div class="absolute inset-0">
+    <img src="img/hero.jpg" alt="Ambiente familiar de Bombo Perla" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-noche via-noche/85 to-noche/50"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-noche/90 via-transparent to-transparent"></div>
+  </div>
+  <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full pt-24 pb-12">
+    <div class="max-w-2xl">
+      <div class="reveal inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-rojo text-crema text-xs sm:text-sm font-800 tracking-wide uppercase comic-border comic-shadow -rotate-2">
+        ¡Distrito La Perla · Zapopan!
+      </div>
+      <h1 class="reveal font-display text-amarillo comic-title leading-[.82] text-7xl sm:text-8xl md:text-9xl">
+        DONDE COMER<br><span class="text-crema" style="text-shadow:3px 3px 0 #2f7be0">ES UNA</span> <span class="text-rojocl" style="text-shadow:3px 3px 0 #15162f">AVENTURA</span>
+      </h1>
+      <p class="reveal mt-6 text-lg text-crema/85 font-400 leading-relaxed max-w-xl">
+        El restaurante familiar de <span class="text-amarillo font-700">superhéroes</span>: hamburguesas, costillas y pizzas para los grandes, videojuegos y brincolines para los pequeños. ¡Aquí gana toda la familia!
+      </p>
+      <div class="reveal mt-9 flex flex-col sm:flex-row gap-3.5">
+        <a href="#carta" class="px-8 py-4 rounded-lg bg-amarillo text-noche font-800 uppercase tracking-wide text-sm hover:bg-amarillocl transition text-center comic-border comic-shadow">Ver la carta</a>
+        <a href="#reserva" class="px-8 py-4 rounded-lg bg-rojo text-crema font-800 uppercase tracking-wide text-sm hover:bg-rojocl transition text-center comic-border comic-shadow">Reservar mesa</a>
+      </div>
+      <div class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-crema/85 font-600">
+        <span class="flex items-center gap-2"><span class="text-amarillo text-base">★</span> 4.5 · 2,362 reseñas</span>
+        <span class="hidden sm:block w-px h-4 bg-crema/25"></span>
+        <span class="flex items-center gap-2">🎮 Videojuegos</span>
+        <span class="hidden sm:block w-px h-4 bg-crema/25"></span>
+        <span class="flex items-center gap-2">🦸 Superhéroes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANJA -->
+<section class="bg-amarillo text-noche border-y-4 border-noche">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-4 text-center font-800 uppercase tracking-wide text-xs sm:text-sm">
+    <div class="reveal flex items-center justify-center gap-2">🦸 Superhéroes</div>
+    <div class="reveal flex items-center justify-center gap-2">🎮 Consolas en mesa</div>
+    <div class="reveal flex items-center justify-center gap-2">🤸 Brincolines</div>
+    <div class="reveal flex items-center justify-center gap-2">🍔 Hamburguesas &amp; costillas</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div class="reveal relative">
+      <div class="absolute -inset-3 bg-rojo rounded-2xl -z-10 translate-x-3 translate-y-3"></div>
+      <div class="overflow-hidden rounded-2xl comic-border">
+        <img src="img/about.jpg" alt="Hamburguesa Bombo Perla" class="w-full h-[380px] sm:h-[480px] object-cover ken">
+      </div>
+    </div>
+    <div>
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-azul text-crema text-xs tracking-wide uppercase font-800 mb-5 comic-border -rotate-1">El Lugar</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl leading-[.9] text-amarillo comic-title-y">MÁS QUE UN<br><span class="text-rojocl">RESTAURANTE</span></h2>
+      <p class="reveal mt-6 text-crema/80 leading-relaxed text-[17px]">En Bombo Perla la comida es solo el principio. Entre figuras de superhéroes, consolas de videojuegos en las mesas y brincolines para los peques, cada visita se vuelve una aventura familiar. Los papás comen tranquilos; los niños la pasan increíble.</p>
+      <p class="reveal mt-4 text-crema/80 leading-relaxed text-[17px]">Hamburguesas <span class="text-amarillo font-700">100% res calidad sonorense</span>, costillas, pizzas, pastas y porciones que sí llenan. El plan perfecto para toda la familia en Distrito La Perla.</p>
+      <div class="reveal mt-8 grid grid-cols-3 gap-4 text-center">
+        <div class="bg-carbon rounded-xl py-5 comic-border"><div class="font-display text-amarillo text-4xl comic-title-y">4.5</div><div class="text-[11px] tracking-wide uppercase text-cremadim mt-1 font-700">Estrellas</div></div>
+        <div class="bg-carbon rounded-xl py-5 comic-border"><div class="font-display text-amarillo text-4xl comic-title-y">2.3K</div><div class="text-[11px] tracking-wide uppercase text-cremadim mt-1 font-700">Reseñas</div></div>
+        <div class="bg-carbon rounded-xl py-5 comic-border"><div class="font-display text-amarillo text-4xl comic-title-y">11<span class="text-2xl">pm</span></div><div class="text-[11px] tracking-wide uppercase text-cremadim mt-1 font-700">Cerramos</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta" class="py-20 sm:py-28 bg-carbon border-y-4 border-amarillo/25 halftone">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-amarillo text-noche text-xs tracking-wide uppercase font-800 mb-4 comic-border">La Carta</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title">¡A DARLE UNA MORDIDA!</h2>
+      <p class="reveal mt-4 text-crema/80 text-[17px] font-600">Porciones que sí llenan. Consumo aprox. $200-300 por persona.</p>
+    </div>
+
+    <!-- Destacados con foto -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+      <div class="reveal group relative overflow-hidden rounded-2xl h-60 lift comic-border">
+        <img src="img/costillas.jpg" alt="Costillas BBQ de Bombo Perla" class="w-full h-full object-cover ken">
+        <div class="absolute inset-0 bg-gradient-to-t from-noche via-noche/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-4"><h3 class="font-display text-2xl text-amarillo comic-title-y">COSTILLAS</h3><p class="text-xs text-crema/85 font-600">BBQ, jugosas, con papas</p></div>
+      </div>
+      <div class="reveal group relative overflow-hidden rounded-2xl h-60 lift comic-border">
+        <img src="img/burger.jpg" alt="Hamburguesa" class="w-full h-full object-cover ken">
+        <div class="absolute inset-0 bg-gradient-to-t from-noche via-noche/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-4"><h3 class="font-display text-2xl text-amarillo comic-title-y">HAMBURGUESAS</h3><p class="text-xs text-crema/85 font-600">100% res sonorense</p></div>
+      </div>
+      <div class="reveal group relative overflow-hidden rounded-2xl h-60 lift comic-border">
+        <img src="img/pizza.jpg" alt="Pizza" class="w-full h-full object-cover ken">
+        <div class="absolute inset-0 bg-gradient-to-t from-noche via-noche/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-4"><h3 class="font-display text-2xl text-amarillo comic-title-y">PIZZAS</h3><p class="text-xs text-crema/85 font-600">Para compartir</p></div>
+      </div>
+      <div class="reveal group relative overflow-hidden rounded-2xl h-60 lift comic-border">
+        <img src="img/tacos.jpg" alt="Tacos y botana" class="w-full h-full object-cover ken">
+        <div class="absolute inset-0 bg-gradient-to-t from-noche via-noche/30 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-4"><h3 class="font-display text-2xl text-amarillo comic-title-y">TACOS &amp; MÁS</h3><p class="text-xs text-crema/85 font-600">Pasta, nachos, ensaladas</p></div>
+      </div>
+    </div>
+
+    <!-- Hamburguesas con precios -->
+    <div class="reveal bg-amarillo text-noche rounded-2xl comic-border comic-shadow p-6 sm:p-9 max-w-4xl mx-auto">
+      <h3 class="font-display text-4xl sm:text-5xl mb-1 comic-title-y">HAMBURGUESAS Y MÁS</h3>
+      <p class="text-sm font-700 mb-6 text-noche/70">Carne 100% res calidad sonorense · 180g · con papas a la francesa</p>
+      <div class="grid sm:grid-cols-2 gap-x-10 gap-y-4">
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Sonora</span><span class="block text-xs text-noche/70">guacamole, chile verde, chicharrón</span></div><span class="font-800 whitespace-nowrap">$255</span></div>
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Smash Burger</span><span class="block text-xs text-noche/70">doble carne, doble cheddar, tocino</span></div><span class="font-800 whitespace-nowrap">$265</span></div>
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Cheeseburger</span><span class="block text-xs text-noche/70">triple queso, cebolla caramelizada</span></div><span class="font-800 whitespace-nowrap">$235</span></div>
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Bombo Burger</span><span class="block text-xs text-noche/70">queso blanco, tocino, champiñones</span></div><span class="font-800 whitespace-nowrap">$255</span></div>
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Big Mama <span class="text-xs font-700">🍗 pollo</span></span><span class="block text-xs text-noche/70">pechuga empanizada, pan brioche</span></div><span class="font-800 whitespace-nowrap">$235</span></div>
+        <div class="flex justify-between gap-3 border-b-2 border-noche/15 pb-2.5"><div><span class="font-800">Philly Cheesesteak</span><span class="block text-xs text-noche/70">filete de res, morrones, cheddar</span></div><span class="font-800 whitespace-nowrap">$295</span></div>
+        <div class="flex justify-between gap-3 sm:col-span-2 bg-rojo text-crema rounded-lg px-4 py-3 comic-border"><div><span class="font-800">Wagyu Burger</span> <span class="text-[10px] bg-amarillo text-noche px-2 py-0.5 rounded font-800 align-middle">¡NEW!</span><span class="block text-xs text-crema/80">wagyu japonés, cheddar madurado, aioli · 220g</span></div><span class="font-800 whitespace-nowrap">$319</span></div>
+      </div>
+      <p class="text-xs text-noche/60 mt-6 font-600">Además: costillas, pizzas, pastas, tacos, nachos, ensaladas y bebidas. Precios sujetos a cambio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HEROES / NIÑOS -->
+<section id="heroes" class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-azul text-crema text-xs tracking-wide uppercase font-800 mb-4 comic-border">Para los peques</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title">ZONA DE HÉROES</h2>
+      <p class="reveal mt-4 text-crema/80 text-[17px] font-600">Aquí los niños son los protagonistas. Mientras comes tranquilo, ellos viven su propia aventura.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal rounded-2xl overflow-hidden comic-border lift bg-carbon">
+        <div class="h-52 overflow-hidden"><img src="img/juegos.jpg" alt="Consolas de videojuegos en las mesas" class="w-full h-full object-cover ken"></div>
+        <div class="p-6"><h3 class="font-display text-2xl text-amarillo comic-title-y mb-1">🎮 VIDEOJUEGOS</h3><p class="text-sm text-crema/80 font-600">Consolas en algunas mesas para que los niños jueguen mientras llega la comida.</p></div>
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden comic-border lift bg-carbon">
+        <div class="h-52 overflow-hidden"><img src="img/r2d2.jpg" alt="Decoración temática de superhéroes" class="w-full h-full object-cover ken"></div>
+        <div class="p-6"><h3 class="font-display text-2xl text-amarillo comic-title-y mb-1">🦸 SUPERHÉROES</h3><p class="text-sm text-crema/80 font-600">Figuras y decoración de tus héroes favoritos por todo el lugar. ¡Para la foto del recuerdo!</p></div>
+      </div>
+      <div class="reveal rounded-2xl overflow-hidden comic-border lift bg-gradient-to-br from-rojo to-rojocl">
+        <div class="h-52 flex items-center justify-center text-7xl">🤸</div>
+        <div class="p-6"><h3 class="font-display text-2xl text-crema mb-1" style="text-shadow:2px 2px 0 #15162f">BRINCOLINES</h3><p class="text-sm text-crema/90 font-600">Zona de brincolines para que los más pequeños quemen energía y se diviertan sin parar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria" class="py-20 sm:py-28 bg-carbon border-y-4 border-amarillo/25">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-amarillo text-noche text-xs tracking-wide uppercase font-800 mb-4 comic-border">Galería</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title">EL SABOR</h2>
+    </div>
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="reveal overflow-hidden rounded-2xl h-[300px] sm:h-[400px] comic-border"><img src="img/g1.jpg" alt="Costillas con papas" class="w-full h-full object-cover ken"></div>
+      <div class="reveal overflow-hidden rounded-2xl h-[300px] sm:h-[400px] comic-border"><img src="img/g2.jpg" alt="Bebidas y sangría" class="w-full h-full object-cover ken"></div>
+      <div class="reveal overflow-hidden rounded-2xl h-[300px] sm:h-[400px] comic-border"><img src="img/g3.jpg" alt="Platillo de la casa" class="w-full h-full object-cover ken"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-rojo text-crema text-xs tracking-wide uppercase font-800 mb-4 comic-border">Reseñas</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title">LO QUE DICEN LAS FAMILIAS</h2>
+      <div class="reveal mt-4 flex items-center justify-center gap-1 text-amarillo text-xl">★★★★<span class="text-amarillo/40">★</span><span class="ml-2 text-cremadim text-sm font-600">4.5 en Google · 2,362 reseñas</span></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <figure class="reveal bg-carbon rounded-2xl p-7 comic-border lift">
+        <div class="text-amarillo text-lg mb-3">★★★★★</div>
+        <blockquote class="text-crema/90 leading-relaxed text-[15px] font-500">“Excelente ambiente y rica comida. Ideal para venir con la familia, a los niños les encanta.”</blockquote>
+        <figcaption class="mt-5 text-sm text-cremadim font-700">— Visitante en Google</figcaption>
+      </figure>
+      <figure class="reveal bg-carbon rounded-2xl p-7 comic-border lift">
+        <div class="text-amarillo text-lg mb-3">★★★★★</div>
+        <blockquote class="text-crema/90 leading-relaxed text-[15px] font-500">“Tiene figuras de superhéroes, consolas de videojuegos en las mesas y brincolines para los pequeños. ¡El lugar es muy agradable!”</blockquote>
+        <figcaption class="mt-5 text-sm text-cremadim font-700">— Miguel V. · Local Guide</figcaption>
+      </figure>
+      <figure class="reveal bg-carbon rounded-2xl p-7 comic-border lift">
+        <div class="text-amarillo text-lg mb-3">★★★★★</div>
+        <blockquote class="text-crema/90 leading-relaxed text-[15px] font-500">“Comida rica, pedimos la ensalada Filadelfia y unos nachos. Las porciones son bien grandes.”</blockquote>
+        <figcaption class="mt-5 text-sm text-cremadim font-700">— Reseña en Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section id="reserva" class="py-20 sm:py-28 bg-carbon border-y-4 border-amarillo/25 relative overflow-hidden halftone">
+  <div class="max-w-2xl mx-auto px-5 sm:px-8 relative">
+    <div class="text-center mb-10">
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-amarillo text-noche text-xs tracking-wide uppercase font-800 mb-4 comic-border">Reserva</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title">APARTA TU MESA</h2>
+      <p class="reveal mt-4 text-crema/80 text-[17px] font-600">¿Cumpleaños o salida en familia? Aparta tu lugar y te confirmamos por WhatsApp.</p>
+    </div>
+    <form id="form" class="reveal bg-noche rounded-2xl p-6 sm:p-8 space-y-4 comic-border comic-shadow">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs tracking-wide uppercase text-cremadim mb-2 font-800">Nombre</label>
+          <input id="f-nombre" type="text" required placeholder="Tu nombre" class="w-full bg-carbon border-2 border-amarillo/25 rounded-xl px-4 py-3 text-crema placeholder-cremadim/40 focus:border-amarillo focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs tracking-wide uppercase text-cremadim mb-2 font-800">Personas</label>
+          <input id="f-personas" type="text" placeholder="Ej. 2 adultos, 3 niños" class="w-full bg-carbon border-2 border-amarillo/25 rounded-xl px-4 py-3 text-crema placeholder-cremadim/40 focus:border-amarillo focus:outline-none transition">
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs tracking-wide uppercase text-cremadim mb-2 font-800">Día y hora</label>
+          <input id="f-dia" type="text" placeholder="Ej. domingo 2pm" class="w-full bg-carbon border-2 border-amarillo/25 rounded-xl px-4 py-3 text-crema placeholder-cremadim/40 focus:border-amarillo focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs tracking-wide uppercase text-cremadim mb-2 font-800">¿Festejo? (opcional)</label>
+          <input id="f-festejo" type="text" placeholder="Ej. cumpleaños de mi hijo" class="w-full bg-carbon border-2 border-amarillo/25 rounded-xl px-4 py-3 text-crema placeholder-cremadim/40 focus:border-amarillo focus:outline-none transition">
+        </div>
+      </div>
+      <button type="submit" class="w-full flex items-center justify-center gap-2.5 bg-amarillo text-noche font-800 uppercase tracking-wide text-sm py-4 rounded-xl hover:bg-amarillocl transition comic-border">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-.5.41-3.15-.66-2.66-1.07-4.3-3.79-4.43-3.97-.13-.18-1.05-1.4-1.05-2.67 0-1.27.67-1.9.9-2.16.24-.26.52-.32.7-.32.17 0 .35 0 .5.01.16.01.38-.06.59.45.24.59.81 2.03.88 2.18.07.15.12.32.02.5-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.27.72 1.18 1.54 1.91 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+        Reservar por WhatsApp
+      </button>
+      <p class="text-center text-[11px] text-cremadim/60 font-600">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<!-- UBICACION -->
+<section id="ubicacion" class="py-20 sm:py-28">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div>
+      <div class="reveal inline-block px-4 py-1.5 rounded-lg bg-azul text-crema text-xs tracking-wide uppercase font-800 mb-5 comic-border">Ubicación</div>
+      <h2 class="reveal font-display text-5xl sm:text-6xl md:text-7xl text-amarillo comic-title-y mb-8">CAE A LA PERLA</h2>
+      <ul class="space-y-6 text-crema/80 font-600">
+        <li class="reveal flex gap-4">
+          <span class="text-amarillo mt-1 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.3-7-11a7 7 0 0114 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><div class="text-crema font-800 mb-0.5">Dirección</div>Distrito La Perla, Av. Mariano Otero 3000, Local BR 06, Cd del Sol, 45050 Zapopan, Jal.</div>
+        </li>
+        <li class="reveal flex gap-4">
+          <span class="text-amarillo mt-1 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><div class="text-crema font-800 mb-0.5">Horario</div>Abierto todos los días · cierra a las 11:00 p.m.</div>
+        </li>
+        <li class="reveal flex gap-4">
+          <span class="text-amarillo mt-1 shrink-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.4-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></span>
+          <div><div class="text-crema font-800 mb-0.5">Teléfono · WhatsApp</div><a href="https://wa.me/523334469908" class="hover:text-amarillo transition">33 3446 9908</a></div>
+        </li>
+      </ul>
+      <div class="reveal mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Bombo%20Perla%20Distrito%20La%20Perla%20Av%20Mariano%20Otero%203000%20Zapopan%20Jalisco" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-amarillo text-noche font-800 uppercase tracking-wide text-sm hover:bg-amarillocl transition comic-border comic-shadow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.4 2.6a1 1 0 01-1.4-1V6.5a1 1 0 01.6-.9L9 3m0 17l6-3m-6 3V3m6 14l5.4-2.6a1 1 0 00.6-.9V1.9a1 1 0 00-1.4-.9L15 3.6m0 13.4V3.6m0 0L9 3"/></svg>
+          Cómo llegar
+        </a>
+        <a href="https://wa.me/523334469908?text=%C2%A1Hola%20Bombo%20Perla!%20Quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-rojo text-crema font-800 uppercase tracking-wide text-sm hover:bg-rojocl transition comic-border comic-shadow">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-.5.41-3.15-.66-2.66-1.07-4.3-3.79-4.43-3.97-.13-.18-1.05-1.4-1.05-2.67 0-1.27.67-1.9.9-2.16.24-.26.52-.32.7-.32.17 0 .35 0 .5.01.16.01.38-.06.59.45.24.59.81 2.03.88 2.18.07.15.12.32.02.5-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.27.72 1.18 1.54 1.91 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="reveal">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Bombo%20Perla%20Distrito%20La%20Perla%20Av%20Mariano%20Otero%203000%20Zapopan%20Jalisco" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl comic-border group relative">
+        <img src="img/mapa.jpg" alt="Mapa de Bombo Perla en Distrito La Perla" class="w-full h-[340px] sm:h-[420px] object-cover group-hover:scale-105 transition duration-700">
+        <span class="absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-lg bg-amarillo text-noche text-sm tracking-wide uppercase font-800 comic-border group-hover:bg-amarillocl transition whitespace-nowrap">Abrir en Maps →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-noche border-t-4 border-amarillo/25 pt-14 pb-8">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="grid sm:grid-cols-3 gap-8 mb-10">
+      <div>
+        <div class="font-display text-3xl text-amarillo comic-title-y">BOMBO<span class="text-rojo"> PERLA</span></div>
+        <p class="text-sm text-cremadim leading-relaxed mt-3 font-500">El restaurante familiar de superhéroes en Distrito La Perla. Donde comer es una aventura.</p>
+      </div>
+      <div>
+        <div class="text-xs tracking-wide uppercase text-amarillo mb-4 font-800">Navega</div>
+        <ul class="space-y-2.5 text-sm text-cremadim font-600">
+          <li><a href="#carta" class="hover:text-crema transition">Carta</a></li>
+          <li><a href="#heroes" class="hover:text-crema transition">Para niños</a></li>
+          <li><a href="#reserva" class="hover:text-crema transition">Reservar mesa</a></li>
+          <li><a href="#ubicacion" class="hover:text-crema transition">Ubicación</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs tracking-wide uppercase text-amarillo mb-4 font-800">Contacto</div>
+        <ul class="space-y-2.5 text-sm text-cremadim font-600">
+          <li><a href="https://wa.me/523334469908" class="hover:text-crema transition">WhatsApp: 33 3446 9908</a></li>
+          <li>Distrito La Perla, Av. Mariano Otero 3000, Zapopan</li>
+          <li>Todos los días · hasta las 11:00 p.m.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="h-1 w-full bg-amarillo/20 rounded mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cremadim/60 font-600">
+      <span>© <span id="year"></span> Bombo Perla. Todos los derechos reservados.</span>
+      <span>Distrito La Perla · Zapopan, Jalisco</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/523334469908?text=%C2%A1Hola%20Bombo%20Perla!%20Quiero%20reservar%20una%20mesa." target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] shadow-xl shadow-black/40 flex items-center justify-center hover:scale-110 transition comic-border">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.31-1.95 1.36-.5.05-.5.41-3.15-.66-2.66-1.07-4.3-3.79-4.43-3.97-.13-.18-1.05-1.4-1.05-2.67 0-1.27.67-1.9.9-2.16.24-.26.52-.32.7-.32.17 0 .35 0 .5.01.16.01.38-.06.59.45.24.59.81 2.03.88 2.18.07.15.12.32.02.5-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.27.72 1.18 1.54 1.91 1.06.95 1.96 1.24 2.23 1.38.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.58.75 1.85.88.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hbtn=document.getElementById('hbtn'), mmenu=document.getElementById('mmenu');
+  hbtn.addEventListener('click',()=>{mmenu.classList.toggle('hidden');});
+  document.querySelectorAll('.mm').forEach(a=>a.addEventListener('click',()=>mmenu.classList.add('hidden')));
+  const nav=document.getElementById('nav');
+  const onScroll=()=>{ if(window.scrollY>40){nav.classList.add('bg-noche/95','backdrop-blur','shadow-lg','shadow-black/40');}else{nav.classList.remove('bg-noche/95','backdrop-blur','shadow-lg','shadow-black/40');} };
+  onScroll(); window.addEventListener('scroll',onScroll);
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3*80)+'ms';io.observe(el);});
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    const n=document.getElementById('f-nombre').value.trim()||'—';
+    const p=document.getElementById('f-personas').value.trim()||'por confirmar';
+    const d=document.getElementById('f-dia').value.trim()||'por confirmar';
+    const f=document.getElementById('f-festejo').value.trim();
+    let texto='¡Hola Bombo Perla! 🦸 Quiero reservar una mesa:\n\n👤 Nombre: '+n+'\n👥 Personas: '+p+'\n📅 Día y hora: '+d;
+    if(f) texto+='\n🎉 Festejo: '+f;
+    texto+='\n\n¿Me confirman disponibilidad? ¡Gracias!';
+    window.open('https://wa.me/523334469908?text='+encodeURIComponent(texto),'_blank');
+  });
+</script>
+</body>
+</html>
